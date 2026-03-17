@@ -39,6 +39,13 @@ class Block {
 		Color color;
 };
 
+float getMapX() {
+	return mapWidth * blockSize;
+}
+
+float getMapY() {
+	return mapHeight * blockSize;
+}
 
 // initializes map by adding solid edges, filling middle with air
 void initMap() {
@@ -115,7 +122,7 @@ void drawMap() {
 			float y = j * blockSize;
 
 			//draw grid lines
-			DrawRectangleLines(x, y, blockSize, blockSize, GRAY);
+			DrawRectangleLines((int)x, (int)y, (int)blockSize, (int)blockSize, GRAY);
 
 			//Draw map using texture
 			DrawTexturePro(tileTex, {0, 0, (float)tileTex.width, (float)tileTex.height}, {x, y, blockSize, blockSize}, {0, 0}, 0.0f, WHITE);
