@@ -127,7 +127,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="breakWall.cpp" />
     <ClCompile Include="map.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="projectiles.cpp" />
@@ -138,11 +137,13 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="breakWall.h" />
-    <ClInclude Include="map.h" />
     <ClInclude Include="player.h" />
     <ClInclude Include="projectiles.h" />
     <ClInclude Include="projectiles_ll.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\..\..\Desktop\tank_body.PNG" />
+    <Image Include="..\..\..\..\..\Desktop\tank_head.PNG" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
