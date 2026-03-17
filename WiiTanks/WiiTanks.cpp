@@ -1,6 +1,8 @@
 #include <raylib.h>
+
 #include "player.h"
 #include "map.h"
+#include "projectiles.h"
 
 void gameLogic();
 void gameInit();
@@ -43,5 +45,7 @@ void gameLogic() {
     float delta = GetFrameTime();
     //draw map
     drawMap();
-    playerMove(delta);
+    playerMove(delta);      // moves and draws the player
+    createProjectiles();
+    moveProjectiles(delta); // moves and draws existing projectiles
 }

@@ -25,6 +25,13 @@ class Block {
 		Color color;
 };
 
+float getMapX() {
+	return mapWidth * blockSize;
+}
+
+float getMapY() {
+	return mapHeight * blockSize;
+}
 
 // initializes map by adding solid edges, filling middle with air
 void initMap() {
@@ -71,10 +78,10 @@ void drawMap() {
 			float y = j * blockSize;
 
 			//draw grid lines
-			DrawRectangleLines(x, y, blockSize, blockSize, GRAY);
+			DrawRectangleLines((int)x, (int)y, (int)blockSize, (int)blockSize, GRAY);
 
 			//Draw map
-			DrawRectangle(x, y, blockSize, blockSize, tileColor);
+			DrawRectangle((int)x, (int)y, (int)blockSize, (int)blockSize, tileColor);
 
 		}
 	}

@@ -6,4 +6,7 @@
 void initMap();
 void drawMap();
 
+float getMapX();
+float getMapY();
+
 #endif
