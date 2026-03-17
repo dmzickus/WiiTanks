@@ -44,7 +44,7 @@ void initMap() {
 // draws map for players at 0,0
 void drawMap() {
 	//set blocksize based on render size
-	blockSize = GetRenderHeight() / 20.0f; // TWEAK THESE VALUES THEYRE ARBITRARY RN
+	blockSize = GetRenderHeight() / 10.0f; // TWEAK THESE VALUES THEYRE ARBITRARY RN
 
 	for (int i = 0; i < mapWidth; i++) {
 		for (int j = 0; j < mapHeight; j++) {

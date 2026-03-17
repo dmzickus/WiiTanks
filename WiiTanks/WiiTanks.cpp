@@ -14,9 +14,8 @@ int main() {
     // Setting the Frames Per Second
     SetTargetFPS(GetMonitorRefreshRate(0));
 
-    // initialize and draw the map
+    // initialize map
     initMap();
-    drawMap();
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
@@ -38,6 +37,7 @@ int main() {
 void gameLogic() {
     float delta = GetFrameTime();
 
+    // move based on key inputs
     if (IsKeyDown(KEY_A)) {
         movePlayerLeft(delta);
     }
@@ -50,6 +50,10 @@ void gameLogic() {
     if (IsKeyDown(KEY_S)) {
         movePlayerDown(delta);
     }
-
+    
+    //draw map and player
+    drawMap();
     drawPlayer();
+
+
 }
