@@ -32,19 +32,5 @@ int main() {
 
 void gameLogic() {
     float delta = GetFrameTime();
-
-    if (IsKeyDown(KEY_A)) {
-        movePlayerLeft(delta);
-    }
-    if (IsKeyDown(KEY_D)) {
-        movePlayerRight(delta);
-    }
-    if (IsKeyDown(KEY_W)) {
-        movePlayerUp(delta);
-    }
-    if (IsKeyDown(KEY_S)) {
-        movePlayerDown(delta);
-    }
-
-    drawPlayer();
+    playerMove(delta);
 }
