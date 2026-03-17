@@ -8,7 +8,10 @@
 void gameLogic();
 void gameInit();
 int main() {
+
+    //Initialize game and load tank images
     gameInit();
+    load_images();
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {

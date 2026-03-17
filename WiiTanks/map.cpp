@@ -67,10 +67,10 @@ void drawMap() {
 
 	// load textures once
 	if (!texturesLoaded) {
-		airImg = LoadImage("Textures/air.png");
-		solidImg = LoadImage("Textures/solid.png");
-		breakableImg = LoadImage("Textures/breakable.png");
-		pitImg = LoadImage("Textures/pit.png");
+		airImg = LoadImage("textures/air.png");
+		solidImg = LoadImage("textures/solid.png");
+		breakableImg = LoadImage("textures/breakable.png");
+		pitImg = LoadImage("textures/pit.png");
 
 		// format just in case
 		ImageFormat(&airImg, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
