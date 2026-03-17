@@ -1,6 +1,7 @@
 #include <raylib.h>
 #include "player.h"
 #include "map.h"
+#include <iostream>
 
 void gameLogic();
 void gameInit();
@@ -12,7 +13,7 @@ int main() {
         // Setup Canvas
         BeginDrawing();
         // Clear canvas to a specific color to avoid flicker
-        ClearBackground(BLACK);
+        ClearBackground(BLACK); 
 
         // Here goes all the Game Logic
         gameLogic();
