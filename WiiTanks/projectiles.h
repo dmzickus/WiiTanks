@@ -8,10 +8,10 @@ typedef enum {
 } PROJECTILE;
 
 typedef struct {
-	float x;
-	float y;
-	float vx;
-	float vy;
+	double x;
+	double y;
+	double vx;
+	double vy;
 	PROJECTILE type;
 	int id;
 } projectile_t;

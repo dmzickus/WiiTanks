@@ -49,22 +49,22 @@ void moveProjectiles(float delta) {
 	drawProjectiles();
 }
 
-static int createProjectile(float tankX, float tankY, float clickX, float clickY, PROJECTILE type);
+static int createProjectile(double tankX, double tankY, double clickX, double clickY, PROJECTILE type);
 void createProjectiles() {
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		int clickX = GetMouseX();
-		int clickY = GetMouseY();
-		float tankX = getPlayerX();
-		float tankY = getPlayerY();
-		int id = createProjectile(tankX, tankY, (float) clickX, (float) clickY, BULLET);
+		double clickX = (double)GetMouseX();
+		double clickY = (double)GetMouseY();
+		double tankX = getPlayerX();
+		double tankY = getPlayerY();
+		int id = createProjectile(tankX, tankY, clickX, clickY, BULLET);
 	}
 }
 
-static void normalize(float* vx, float* vy);
+static void normalize(double* vx, double* vy);
 // Creates a new projectile with the given values and adds it to the projectile list
-static int createProjectile(float tankX, float tankY, float clickX, float clickY, PROJECTILE type) {
-	float x = tankX, y = tankY;
-	float vx = clickX - tankX, vy = clickY - tankY;
+static int createProjectile(double tankX, double tankY, double clickX, double clickY, PROJECTILE type) {
+	double x = tankX, y = tankY;
+	double vx = clickX - tankX, vy = clickY - tankY;
 	normalize(&vx, &vy);
 	return createProjectileHelper(x, y, vx, vy, type);
 }
@@ -114,8 +114,8 @@ static Color projectileColor(PROJECTILE type) {
 // Draw using x,y as the center of the pojectile
 static void drawProjectile(projectile_t* proj) {
 	int size = projectileSize(proj->type);
-	float lx = proj->x - size / 2.0f;
-	float ty = proj->y - size / 2.0f;
+	double lx = proj->x - size / 2.0;
+	double ty = proj->y - size / 2.0;
 	Color color = projectileColor(proj->type);
 	DrawRectangle((int)lx, (int)ty, size, size, color);
 }
@@ -140,15 +140,15 @@ static int projectileSpeed(PROJECTILE type) {
 }
 
 static void moveProjectile(projectile_t *proj, float delta) {
-	float distance = delta * projectileSpeed(proj->type);
+	double distance = delta * projectileSpeed(proj->type);
 	proj->x += distance * proj->vx;
 	proj->y += distance * proj->vy;
 }
 
 // Takes 2 float pointers to the vector between the tank and the click of the projectile
 // And divides them by their length so they lie on the unit circle
-static void normalize(float *vx, float *vy) {
-	float len = (float)sqrt(*vx * *vx + *vy * *vy);
+static void normalize(double *vx, double *vy) {
+	double len = sqrt(*vx * *vx + *vy * *vy);
 	*vx /= len;
 	*vy /= len;
 }
