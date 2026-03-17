@@ -2,16 +2,9 @@
 #include "player.h"
 
 void gameLogic();
+void gameInit();
 int main() {
-    // Determin the Game Window Width and Height
-    const int screenWidth = GetScreenWidth();
-    const int screenHeight = GetScreenHeight();
-
-    // Initialize the Window
-    InitWindow(screenWidth, screenHeight, "Wii Tanks");
-
-    // Setting the Frames Per Second
-    SetTargetFPS(GetMonitorRefreshRate(0));
+    gameInit();
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
@@ -28,6 +21,18 @@ int main() {
     }
     CloseWindow();
     return 0;
+}
+
+void gameInit() {
+    // Determin the Game Window Width and Height
+    const int screenWidth = GetScreenWidth();
+    const int screenHeight = GetScreenHeight();
+
+    // Initialize the Window
+    InitWindow(screenWidth, screenHeight, "Wii Tanks");
+
+    // Setting the Frames Per Second
+    SetTargetFPS(GetMonitorRefreshRate(0));
 }
 
 void gameLogic() {
