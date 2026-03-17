@@ -1,5 +1,6 @@
 #include <raylib.h>
 #include "player.h"
+#include "map.h"
 
 void gameLogic();
 void gameInit();
@@ -28,6 +29,9 @@ void gameInit() {
     const int screenWidth = GetScreenWidth();
     const int screenHeight = GetScreenHeight();
 
+    // initialize map
+    initMap();
+
     // Initialize the Window
     InitWindow(screenWidth, screenHeight, "Wii Tanks");
 
@@ -37,5 +41,7 @@ void gameInit() {
 
 void gameLogic() {
     float delta = GetFrameTime();
+    //draw map
+    drawMap();
     playerMove(delta);
 }
