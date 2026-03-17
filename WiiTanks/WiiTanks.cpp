@@ -1,5 +1,6 @@
 #include <raylib.h>
 #include "player.h"
+#include "map.h"
 
 void gameLogic();
 int main() {
@@ -12,6 +13,10 @@ int main() {
 
     // Setting the Frames Per Second
     SetTargetFPS(GetMonitorRefreshRate(0));
+
+    // initialize and draw the map
+    initMap();
+    drawMap();
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
