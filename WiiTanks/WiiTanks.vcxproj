@@ -127,7 +127,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="breakWall.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="WiiTanks.cpp" />
   </ItemGroup>
@@ -135,8 +134,11 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="breakWall.h" />
     <ClInclude Include="player.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\..\..\Desktop\tank_body.PNG" />
+    <Image Include="..\..\..\..\..\Desktop\tank_head.PNG" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
