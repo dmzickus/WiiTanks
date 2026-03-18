@@ -141,10 +141,6 @@
     <ClInclude Include="projectiles.h" />
     <ClInclude Include="projectiles_ll.h" />
   </ItemGroup>
-  <ItemGroup>
-    <Image Include="..\..\..\..\..\Desktop\tank_body.PNG" />
-    <Image Include="..\..\..\..\..\Desktop\tank_head.PNG" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
     <Import Project="..\packages\raylib.5.5.0\build\native\raylib.targets" Condition="Exists('..\packages\raylib.5.5.0\build\native\raylib.targets')" />
