@@ -127,6 +127,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="level.cpp" />
     <ClCompile Include="map.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="projectiles.cpp" />
@@ -137,6 +138,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="level.h" />
     <ClInclude Include="player.h" />
     <ClInclude Include="projectiles.h" />
     <ClInclude Include="projectiles_ll.h" />
