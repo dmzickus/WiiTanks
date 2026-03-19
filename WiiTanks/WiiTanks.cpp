@@ -1,7 +1,7 @@
 #include <raylib.h>
 #include <iostream>
 
-#include "player.h"
+#include "playerTank.h"
 #include "map.h"
 #include "projectiles.h"
 #include "projectile_handler.h"
@@ -11,10 +11,13 @@ ProjectileHandler* proj_hand;
 void gameLogic();
 void gameInit();
 int main() {
-
+    
     //Initialize game and load tank images
     gameInit();
-    load_images();
+    loadCross();
+    HideCursor();
+
+    PlayerTank player = PlayerTank(PURPLE);
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
@@ -25,6 +28,7 @@ int main() {
 
         // Here goes all the Game Logic
         gameLogic();
+        
 
         // teardown Canvas
         EndDrawing();
@@ -57,9 +61,12 @@ void particles(float delta) {
 }
 
 void gameLogic() {
+
     float delta = GetFrameTime();
     //draw map
     drawMap();
-    playerMove(delta);      // moves and draws the player
     particles(delta);
+    player.move(delta);
+    drawCrossair();
+}
 }

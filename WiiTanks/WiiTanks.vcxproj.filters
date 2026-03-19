@@ -18,9 +18,6 @@
     <ClCompile Include="WiiTanks.cpp">
       <Filter>Resource Files\Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="player.cpp">
-      <Filter>Resource Files\Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="map.cpp">
       <Filter>Resource Files\Source Files</Filter>
     </ClCompile>
@@ -33,17 +30,28 @@
     <ClCompile Include="projectile_handler.cpp">
       <Filter>Resource Files\Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="crossair.cpp">
+      <Filter>Resource Files\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="playerTank.cpp">
+      <Filter>Resource Files\Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="player.h">
+    <ClInclude Include="projectiles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="projectiles_ll.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="crossair.h">
     <ClInclude Include="projectile_handler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="playerTank.h">
     <ClInclude Include="projectiles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
