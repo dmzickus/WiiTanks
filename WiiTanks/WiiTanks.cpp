@@ -1,9 +1,12 @@
 #include <raylib.h>
+#include <iostream>
 
 #include "player.h"
 #include "map.h"
-#include "projectiles.h"
-#include <iostream>
+#include "projectiles.cpp"
+#include "projectiles_ll.cpp"
+
+ProjectileHandler* proj_hand;
 
 void gameLogic();
 void gameInit();
@@ -43,6 +46,14 @@ void gameInit() {
 
     // Setting the Frames Per Second
     SetTargetFPS(GetMonitorRefreshRate(0));
+
+    proj_hand = new ProjectileHandler();
+}
+
+void particles(float delta) {
+    proj_hand->createParticles();
+    proj_hand->updateParticles(delta);
+    proj_hand->drawParticles();
 }
 
 void gameLogic() {
@@ -50,6 +61,5 @@ void gameLogic() {
     //draw map
     drawMap();
     playerMove(delta);      // moves and draws the player
-    createProjectiles();
-    moveProjectiles(delta); // moves and draws existing projectiles
+    particles(delta);
 }
