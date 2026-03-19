@@ -23,7 +23,9 @@ ProjectileHandler::~ProjectileHandler() {	// Deconstructor
 void ProjectileHandler::add(Projectile* proj) {
 	proj->id = getId();
 	Node* node = new Node(proj, tail);
+	if (tail != NULL) tail->next = node;
 	tail = node;
+	if (head == NULL) head = node;
 }
 
 void ProjectileHandler::remove(Projectile *proj) {
@@ -55,13 +57,18 @@ void ProjectileHandler::createParticles() {
 		double vx, vy;
 		calculateVector(playerX, playerY, mouseX, mouseY, &vx, &vy);
 		Bullet* proj = new Bullet(playerX, playerY, vx, vy);
-		add(proj);
+		this->add(proj);
 	}
 }
 
 void ProjectileHandler::updateParticles(float delta) {
-	for (Node* cur = head; cur != NULL; cur = cur->next) {
-		cur->proj->update(delta);
+	Node* next;
+	for (Node* cur = head; cur != NULL; cur = next) {
+		next = cur->next;
+		bool remove = cur->proj->update(delta);
+		if (remove) {
+			this->remove(cur->proj);
+		}
 	}
 }
 
@@ -79,8 +86,8 @@ Node* ProjectileHandler::find(int id) {
 }
 
 void ProjectileHandler::calculateVector(double originX, double originY, double aimX, double aimY, double* vx, double* vy) {
-	double dx = originX - aimX;
-	double dy = originY - aimY;
+	double dx = aimX - originX;
+	double dy = aimY - originY;
 	double len = sqrt(dx * dx + dy * dy);
 	*vx = dx / len;
 	*vy = dy / len;
