@@ -1,99 +1,101 @@
-#include <stdlib.h>
-#include "Projectiles.cpp"
+#include <stdlib.h>	// used to free memory
+#include <raylib.h>
+#include "math.h"
 
-class ProjectileHandler {
-public:
-	int id;
-	Node* head;
-	Node* tail;
+#include "projectile_handler.h"
+#include "projectiles.h"
+#include "player.h"
 
-	ProjectileHandler() {	// Create the first element to be allocated, but fields NULL
-		head = NULL;
-		tail = head;
-		id = 0;
+ProjectileHandler::ProjectileHandler() {	// Create the first element to be allocated, but fields NULL
+	head = NULL;
+	tail = head;
+	id = 0;
+}
+
+ProjectileHandler::~ProjectileHandler() {	// Deconstructor
+	Node* next;											// Save the pointer to the next node
+	for (Node* cur = head; cur != NULL; cur = next) {	// Deallocate all the nodes and projectiles
+		next = cur->next;
+		free(cur);
 	}
+}
 
-	~ProjectileHandler() {	// Deconstructor
-		Node* next;											// Save the pointer to the next node
-		for (Node* cur = head; cur != NULL; cur = next) {	// Deallocate all the nodes and projectiles
-			next = cur->next;
-			free(cur);
-		}
+void ProjectileHandler::add(Projectile* proj) {
+	proj->id = getId();
+	Node* node = new Node(proj, tail);
+	tail = node;
+}
+
+void ProjectileHandler::remove(Projectile *proj) {
+	Node* node = find(proj->id);
+	if (node == NULL) return;	// proj is not in the list
+	Node* prev = node->prev;	// save these
+	Node* next = node->next;
+	if (prev != NULL) {
+		prev->next = next;
 	}
-
-	// Add the given projectile to the end of the list
-	// Nota Bene: If a Projectile is Added to the list more than once
-		// It will haunt the list for the rest of time >:^()
-		// Will fix later (maybe)
-	void add(Projectile* proj) {
-		proj->id = getId();
-		Node* node = new Node(proj, tail);
-		tail = node;
+	else {	// node is head
+		head = next;
 	}
-
-	// Remove the projectile with the given id from the list
-	void remove(Projectile *proj) {
-		Node* node = find(proj->id);
-		if (node == NULL) return;	// proj is not in the list
-		Node* prev = node->prev;	// save these
-		Node* next = node->next;
-		if (prev != NULL) {
-			prev->next = next;
-		}
-		else {	// node is head
-			head = next;
-		}
-		if (next != NULL) {
-			next->prev = prev;
-		}
-		else {	// node is tail
-			tail = prev;
-		}
-		free(node);	// Release the memory!
+	if (next != NULL) {
+		next->prev = prev;
 	}
-
-	// Calls update on all Particles in the list
-	void updateParticles(float delta) {
-		for (Node* cur = head; cur != NULL; cur = cur->next) {
-			cur->proj->update(delta);
-		}
+	else {	// node is tail
+		tail = prev;
 	}
+	free(node);	// Release the memory!
+}
 
-	// Calls draw on all particles in the list
-	void drawParticles() {
-		for (Node* cur = head; cur != NULL; cur = cur->next) {
-			cur->proj->draw();
-		}
+void ProjectileHandler::createParticles() {
+	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+		double playerX = getPlayerX();
+		double playerY = getPlayerY();
+		double mouseX = GetMouseX();
+		double mouseY = GetMouseY();
+		double vx, vy;
+		calculateVector(playerX, playerY, mouseX, mouseY, &vx, &vy);
+		Bullet* proj = new Bullet(playerX, playerY, vx, vy);
+		add(proj);
 	}
+}
 
-private:
-	// Returns the node with the 
-	Node* find(int id) {
-		Node* cur = head;
-		// Iterate through the linked list until we find the id or reach the end
-		for (; cur != NULL && cur->proj->id != id; cur = cur->next);
-		return cur;
+void ProjectileHandler::updateParticles(float delta) {
+	for (Node* cur = head; cur != NULL; cur = cur->next) {
+		cur->proj->update(delta);
 	}
+}
 
-	// Return and increment the unique id counter
-	int getId() {
-		return id++;
+void ProjectileHandler::drawParticles() {
+	for (Node* cur = head; cur != NULL; cur = cur->next) {
+		cur->proj->draw();
 	}
-};
+}
 
-static class Node {
-public:
-	Projectile* proj;
-	Node* next;
-	Node* prev;
+Node* ProjectileHandler::find(int id) {
+	Node* cur = head;
+	// Iterate through the linked list until we find the id or reach the end
+	for (; cur != NULL && cur->proj->id != id; cur = cur->next);
+	return cur;
+}
 
-	Node(Projectile* proj, Node *prev) {
-		this->proj = proj;
-		this->next = NULL;	// Assume Node is at the end of the list
-		this->prev = prev;
-	}
+void ProjectileHandler::calculateVector(double originX, double originY, double aimX, double aimY, double* vx, double* vy) {
+	double dx = originX - aimX;
+	double dy = originY - aimY;
+	double len = sqrt(dx * dx + dy * dy);
+	*vx = dx / len;
+	*vy = dy / len;
+}
 
-	~Node() {	// deconstructor, free only proj
-		free(proj);
-	}
-};
+int ProjectileHandler::getId() {
+	return id++;
+}
+
+Node::Node(Projectile* proj, Node *prev) {
+	this->proj = proj;
+	this->next = NULL;	// Assume Node is at the end of the list
+	this->prev = prev;
+}
+
+Node::~Node() {	// deconstructor, free only proj
+	free(proj);
+}

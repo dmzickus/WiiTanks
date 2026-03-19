@@ -3,8 +3,8 @@
 
 #include "player.h"
 #include "map.h"
-#include "projectiles.cpp"
-#include "projectiles_ll.cpp"
+#include "projectiles.h"
+#include "projectile_handler.h"
 
 ProjectileHandler* proj_hand;
 
