@@ -3,5 +3,7 @@
 class crossair
 {
 };
+void loadCross(void);
+
 void drawCrossair(void);
 

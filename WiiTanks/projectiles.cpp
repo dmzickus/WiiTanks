@@ -3,7 +3,7 @@
 #include <math.h>
 #include <raylib.h>
 #include "projectiles_ll.h"
-#include "player.h"
+#include "playerTank.h"
 #include "map.h"
 
 #define BULLET_SIZE 10
@@ -54,8 +54,8 @@ void createProjectiles() {
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
 		double clickX = (double)GetMouseX();
 		double clickY = (double)GetMouseY();
-		double tankX = getPlayerX();
-		double tankY = getPlayerY();
+		double tankX = 0;
+		double tankY = 0;
 		int id = createProjectile(tankX, tankY, clickX, clickY, BULLET);
 	}
 }

@@ -1,18 +1,21 @@
 #include <raylib.h>
 
-#include "player.h"
+#include "playerTank.h"
 #include "map.h"
 #include "projectiles.h"
 #include <iostream>
+#include "playerTank.cpp"
 
 void gameLogic();
 void gameInit();
 int main() {
-
+    
     //Initialize game and load tank images
     gameInit();
-    load_images();
+    loadCross();
     HideCursor();
+
+    PlayerTank player = PlayerTank(PURPLE);
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
@@ -22,7 +25,14 @@ int main() {
         ClearBackground(BLACK); 
 
         // Here goes all the Game Logic
-        gameLogic();
+        float delta = GetFrameTime();
+        //draw map
+        drawMap();
+        createProjectiles();
+        moveProjectiles(delta); // moves and draws existing projectiles
+        player.move(delta);
+        drawCrossair();
+        
 
         // teardown Canvas
         EndDrawing();
@@ -44,14 +54,4 @@ void gameInit() {
 
     // Setting the Frames Per Second
     SetTargetFPS(GetMonitorRefreshRate(0));
-}
-
-void gameLogic() {
-    float delta = GetFrameTime();
-    //draw map
-    drawMap();
-    playerMove(delta);      // moves and draws the player
-    createProjectiles();
-    moveProjectiles(delta); // moves and draws existing projectiles
-    drawCrossair();
 }
