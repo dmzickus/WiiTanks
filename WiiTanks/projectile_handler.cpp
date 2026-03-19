@@ -4,12 +4,15 @@
 
 #include "projectile_handler.h"
 #include "projectiles.h"
-#include "player.h"
+#include "playerTank.h"
 
-ProjectileHandler::ProjectileHandler() {	// Create the first element to be allocated, but fields NULL
+ProjectileHandler::ProjectileHandler(PlayerTank* tank) {	// Create the first element to be allocated, but fields NULL
 	head = NULL;
 	tail = head;
 	id = 0;
+	this->tank = tank;
+	maxProjectiles = 5;
+	curProjectiles = 0;
 }
 
 ProjectileHandler::~ProjectileHandler() {	// Deconstructor
@@ -31,6 +34,7 @@ void ProjectileHandler::add(Projectile* proj) {
 void ProjectileHandler::remove(Projectile *proj) {
 	Node* node = find(proj->id);
 	if (node == NULL) return;	// proj is not in the list
+	curProjectiles--;
 	Node* prev = node->prev;	// save these
 	Node* next = node->next;
 	if (prev != NULL) {
@@ -50,8 +54,10 @@ void ProjectileHandler::remove(Projectile *proj) {
 
 void ProjectileHandler::createParticles() {
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		double playerX = getPlayerX();
-		double playerY = getPlayerY();
+		if (curProjectiles >= maxProjectiles) return;
+		curProjectiles++;
+		double playerX = this->tank->getPlayerX();
+		double playerY = this->tank->getPlayerY();
 		double mouseX = GetMouseX();
 		double mouseY = GetMouseY();
 		double vx, vy;

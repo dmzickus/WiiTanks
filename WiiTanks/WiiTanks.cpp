@@ -3,10 +3,11 @@
 
 #include "playerTank.h"
 #include "map.h"
-#include "projectiles.h"
 #include "projectile_handler.h"
+#include "crossair.h"
 
 ProjectileHandler* proj_hand;
+PlayerTank* player;
 
 void gameLogic();
 void gameInit();
@@ -14,10 +15,6 @@ int main() {
     
     //Initialize game and load tank images
     gameInit();
-    loadCross();
-    HideCursor();
-
-    PlayerTank player = PlayerTank(PURPLE);
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
@@ -51,7 +48,11 @@ void gameInit() {
     // Setting the Frames Per Second
     SetTargetFPS(GetMonitorRefreshRate(0));
 
-    proj_hand = new ProjectileHandler();
+    player = new PlayerTank(PURPLE);
+    proj_hand = new ProjectileHandler(player);
+
+    loadCross();
+    HideCursor();
 }
 
 void particles(float delta) {
@@ -66,7 +67,6 @@ void gameLogic() {
     //draw map
     drawMap();
     particles(delta);
-    player.move(delta);
+    player->move(delta);
     drawCrossair();
-}
 }
