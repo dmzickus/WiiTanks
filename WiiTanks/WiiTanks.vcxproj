@@ -130,6 +130,7 @@
     <ClCompile Include="map.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="projectiles.cpp" />
+    <ClCompile Include="projectile_handler.cpp" />
     <ClCompile Include="WiiTanks.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -137,6 +138,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="player.h" />
+    <ClInclude Include="projectiles.h" />
+    <ClInclude Include="projectile_handler.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
