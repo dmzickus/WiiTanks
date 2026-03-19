@@ -12,6 +12,7 @@ int main() {
     //Initialize game and load tank images
     gameInit();
     load_images();
+    HideCursor();
 
     // The Game Loop
     while (!WindowShouldClose() /*WindowShouldClose returns true if esc is clicked and closes the window*/) {
@@ -52,4 +53,5 @@ void gameLogic() {
     playerMove(delta);      // moves and draws the player
     createProjectiles();
     moveProjectiles(delta); // moves and draws existing projectiles
+    drawCrossair();
 }
