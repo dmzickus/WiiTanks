@@ -133,7 +133,6 @@
     <ClCompile Include="playerTank.cpp" />
     <ClCompile Include="projectiles.cpp" />
     <ClCompile Include="projectile_handler.cpp" />
-    <ClCompile Include="WiiTanks.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
