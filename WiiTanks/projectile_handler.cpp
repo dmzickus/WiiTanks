@@ -52,7 +52,7 @@ void ProjectileHandler::remove(Projectile *proj) {
 	free(node);	// Release the memory!
 }
 
-void ProjectileHandler::createParticles() {
+void ProjectileHandler::createProjectiles() {
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
 		if (curProjectiles >= maxProjectiles) return;
 		curProjectiles++;
@@ -67,7 +67,7 @@ void ProjectileHandler::createParticles() {
 	}
 }
 
-void ProjectileHandler::updateParticles(float delta) {
+void ProjectileHandler::updateProjectiles (float delta) {
 	Node* next;
 	for (Node* cur = head; cur != NULL; cur = next) {
 		next = cur->next;
@@ -78,7 +78,7 @@ void ProjectileHandler::updateParticles(float delta) {
 	}
 }
 
-void ProjectileHandler::drawParticles() {
+void ProjectileHandler::drawProjectiles() {
 	for (Node* cur = head; cur != NULL; cur = cur->next) {
 		cur->proj->draw();
 	}

@@ -56,9 +56,9 @@ void gameInit() {
 }
 
 void particles(float delta) {
-    proj_hand->createParticles();
-    proj_hand->updateParticles(delta);
-    proj_hand->drawParticles();
+    proj_hand->createProjectiles();
+    proj_hand->updateProjectiles(delta);
+    proj_hand->drawProjectiles();
 }
 
 void gameLogic() {
