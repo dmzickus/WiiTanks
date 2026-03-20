@@ -1,154 +1,58 @@
 #include "projectiles.h"
-
-#include <math.h>
-#include <raylib.h>
-#include "projectiles_ll.h"
-#include "player.h"
 #include "map.h"
 
-#define BULLET_SIZE 10
-#define MISSILE_SIZE 20
-#define MINE_SIZE 15
+Projectile::Projectile(double x, double y, double vx, double vy) {
+	this->x = x, this->y = y;
+	this->vx = vx, this->vy = vy;
+}
 
-#define BULLET_SPEED 500
-#define MISSILE_SPEED 1000
-#define MINE_SPEED 0
+Projectile::~Projectile() {	// deconstructor
+	// All fields are primatives, no work to do
+}
 
-static void drawProjectile(projectile_t *proj);
-// Entry point for external usage of drawing Projectiles
-static void drawProjectiles() {
-	for (projectiles_ll_t* proj_ll = getProjectiles(); proj_ll != NULL; proj_ll = proj_ll->next) {
-		drawProjectile(proj_ll->proj);
+// Updates the position of the particle with respect to delta time
+// Returns true if the particle should be removed, false otherwise
+bool Projectile::update(float delta) {
+	this->x += this->vx * this->speed * delta;
+	this->y += this->vy * this->speed * delta;
+	if (Projectile::isDestroyed()) {
+		return true;
 	}
+	return false;
 }
 
-static char offScreen(projectile_t* proj);
-void removeProjectile(int id);
-static void verifyProjectiles() {
-	projectiles_ll_t* next;
-	for (projectiles_ll_t* proj_ll = getProjectiles(); proj_ll != NULL; proj_ll = next) {
-		next = proj_ll->next;
-		if (offScreen(proj_ll->proj)) {
-			removeProjectile(proj_ll->proj->id);
-		}
-	}
+void Projectile::draw() {
+	DrawRectangle((int)(this->x - this->size / 2), (int)(this->y - this->size / 2), (int)this->size, (int)this->size, this->color);
 }
 
-static char offScreen(projectile_t* proj) {
-	float mapX = getMapX();
-	float mapY = getMapY();
-	return proj->x > mapX || proj->x < 0 || proj->y > mapY || proj->y < 0;
+bool Projectile::isDestroyed() {
+	double leftX = 0;
+	double rightX = getMapX();
+	double topY = 0;
+	double bottomY = getMapY();
+	return this->x < leftX || this->x > rightX || this->y < topY || this->y > bottomY;
 }
 
-static void moveProjectile(projectile_t *proj, float delta);
-void moveProjectiles(float delta) {
-	for (projectiles_ll_t* proj_ll = getProjectiles(); proj_ll != NULL; proj_ll = proj_ll->next) {
-		moveProjectile(proj_ll->proj, delta);
-	}
-	verifyProjectiles();
-	drawProjectiles();
+Bullet::Bullet (double x, double y, double vx, double vy) // This is how cpp implements calling the "super()" constructor
+	: Projectile (x, y, vx, vy) {				 // You have to specify which Class to use the constructor from
+	this->speed = Bullet::SPEED;
+	this->size = Bullet::SIZE;
+	this->color = Bullet::COLOR;
+	this->bounces = Bullet::BOUNCES;
 }
 
-static int createProjectile(float tankX, float tankY, float clickX, float clickY, PROJECTILE type);
-void createProjectiles() {
-	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		int clickX = GetMouseX();
-		int clickY = GetMouseY();
-		float tankX = getPlayerX();
-		float tankY = getPlayerY();
-		int id = createProjectile(tankX, tankY, (float) clickX, (float) clickY, BULLET);
-	}
+Mine::Mine (double x, double y, double vx, double vy)
+	: Projectile(x, y, vx, vy) {
+	this->speed = Mine::SPEED;
+	this->size = Mine::SIZE;
+	this->color = Mine::COLOR;
+	this->bounces = Mine::BOUNCES;
 }
 
-static void normalize(float* vx, float* vy);
-// Creates a new projectile with the given values and adds it to the projectile list
-static int createProjectile(float tankX, float tankY, float clickX, float clickY, PROJECTILE type) {
-	float x = tankX, y = tankY;
-	float vx = clickX - tankX, vy = clickY - tankY;
-	normalize(&vx, &vy);
-	return createProjectileHelper(x, y, vx, vy, type);
-}
-
-void removeProjectile(int id) {
-	removeProjectileHelper(id);
-}
-
-static int projectileSize(PROJECTILE type) {
-	int size;
-	switch (type) {
-	case BULLET:
-		size = BULLET_SIZE;
-		break;
-	case MISSILE:
-		size = MISSILE_SIZE;
-		break;
-	case MINE:
-		size = MINE_SIZE;
-		break;
-	default:
-		size = -1;
-		break;
-	}
-	return size;
-}
-
-static Color projectileColor(PROJECTILE type) {
-	Color color;
-	switch (type) {
-	case BULLET:
-		color = RED;
-		break;
-	case MISSILE:
-		color = BLUE;
-		break;
-	case MINE:
-		color = GREEN;
-		break;
-	default:
-		color = YELLOW;
-		break;
-	}
-	return color;
-}
-
-// Draw using x,y as the center of the pojectile
-static void drawProjectile(projectile_t* proj) {
-	int size = projectileSize(proj->type);
-	float lx = proj->x - size / 2.0f;
-	float ty = proj->y - size / 2.0f;
-	Color color = projectileColor(proj->type);
-	DrawRectangle((int)lx, (int)ty, size, size, color);
-}
-
-static int projectileSpeed(PROJECTILE type) {
-	int speed;
-	switch (type) {
-		case BULLET:
-			speed = BULLET_SPEED;
-			break;
-		case MISSILE:
-			speed = MISSILE_SPEED;
-			break;
-		case MINE:
-			speed = MINE_SPEED;
-			break;
-		default:
-			speed = 0;
-			break;
-	}
-	return speed;
-}
-
-static void moveProjectile(projectile_t *proj, float delta) {
-	float distance = delta * projectileSpeed(proj->type);
-	proj->x += distance * proj->vx;
-	proj->y += distance * proj->vy;
-}
-
-// Takes 2 float pointers to the vector between the tank and the click of the projectile
-// And divides them by their length so they lie on the unit circle
-static void normalize(float *vx, float *vy) {
-	float len = (float)sqrt(*vx * *vx + *vy * *vy);
-	*vx /= len;
-	*vy /= len;
+Missile::Missile(double x, double y, double vx, double vy)
+	: Projectile(x, y, vx, vy) {
+	this->speed = Missile::SPEED;
+	this->size = Missile::SIZE;
+	this->color = Missile::COLOR;
+	this->bounces = Missile::BOUNCES;
 }
