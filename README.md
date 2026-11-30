@@ -2,7 +2,7 @@
 
 A top-down tank game in C++ with [raylib](https://www.raylib.com/), inspired by *Tanks!* from Wii Play.
 
-**Status:** early prototype, a personal project from spring 2026.
+**Status:** early prototype from spring 2026. Built with my roommates Gabe ([@gabehusol](https://github.com/gabehusol)) and Max.
 
 ## What's in it
 - A player tank with separately drawn body and turret. WASD drives, the mouse aims.
